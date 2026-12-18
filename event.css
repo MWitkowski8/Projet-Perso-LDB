@@ -1,0 +1,247 @@
+:root {
+  --back: #d1c9bd;
+  --text: white;
+  --dark: #2c2926;
+  --noir: black;
+}
+
+body {
+  margin: 0;
+  background: var(--back);
+  font-family: "Mulish", arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------------------------------------barre de navigation --------------------------------------------------------------------*/
+.header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40pt 50pt;
+  color: var(--text);
+}
+
+.logo img {
+  display: block;
+  width: 120pt;
+  height: auto;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 40pt;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18pt;
+}
+
+.nav a {
+  font-size: 12pt;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4pt;
+}
+
+.insta img {
+  display: block;
+  height: 20px;
+}
+
+.header .reservation {
+  padding: 15px 17px;
+  border: 2px solid var(--text);
+  color: var(--text);
+  font-size: 9pt;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.nav .reservation:hover {
+  color: var(--dark);
+  background-color: var(--text);
+  text-decoration: none;
+}
+
+/* caché a aplus de 750px */
+#check, .dropmenu {
+   display: none;
+   
+}
+
+
+/* ------------------------------------------------------------------------------- */
+
+
+.event {
+  width: 80%;
+  max-width: 600pt;
+  margin: 0 auto;
+  color: var(--noir);
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+.event h2 {
+  margin: 0 0 25pt;
+  font-size: 15pt;
+}
+
+.event p { 
+    margin: 0 0 12pt; 
+}
+
+
+.event a {
+    color: var(--noir);
+}
+
+
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50pt;
+}
+
+.photos img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  margin: 0pt 10pt 10pt 10pt;
+}
+
+
+@media (max-width: 750px) {
+  .catering {
+    width: 90%; 
+   }
+
+
+  .photos { 
+    grid-template-columns: 1fr; 
+    gap: 20pt; 
+    padding: 0pt 40pt ;
+   }  
+}
+/* ---------------------------------------------------------------------------------------------- Footer --------------------------------------------------- */
+footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25pt;
+    padding: 35pt 55pt;
+    background: var(--dark);
+    color: var(--text);
+    font-size: 10pt;
+    line-height: 2;
+}
+
+footer h2 {
+    margin: 0 0 12pt;
+    font-size: 14pt;
+}
+
+footer p {
+    margin: 0 0 12pt;
+}
+
+footer a {
+    color: var(--text);
+}
+
+/* ------------------------------------------------------------------------------------------------responsive ----------------------------------------------------------------------*/
+@media (max-width: 750px) {
+  .header { 
+    padding: 20pt; 
+  }
+
+  .logo {
+     position: relative;
+      z-index: 2; 
+    }
+
+  .logo img { 
+    width: 140pt; 
+  }
+
+  /* dropmenu */
+  .dropmenu {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+  }
+  .dropmenu span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--text);
+    transition: 0.2s;
+  }
+  .dropmenu span:first-child { top: 1pt; }
+  .dropmenu span:last-child { top: 10pt; }
+
+  /* la croix quand le menu est ouvert */
+  #check:checked + .dropmenu span { background: var(--dark); }
+  #check:checked + .dropmenu span:first-child { top: 9pt; transform: rotate(45deg); }
+  #check:checked + .dropmenu span:last-child { top: 9pt; transform: rotate(-45deg); }
+
+  .navigation {
+    display: none;
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25pt;
+    background: var(--back);
+  }
+
+  #check:checked ~ .navigation { 
+    display: flex; 
+  }
+
+  .nav {
+    flex-direction: column;
+    text-align: center;
+    gap: 15pt;
+    
+  }
+
+  .nav a {
+    color: var(--dark);
+    font-size: 40pt;
+  }
+
+  .insta img { 
+    filter: brightness(0); 
+  }
+
+  .nav .reservation {
+  color: var(--dark);
+  border-color: var(--dark);
+  }
+
+  .nav .reservation:hover {
+  color: var(--back);
+  background-color: var(--dark);
+  }
+
+  /* footer en une colonne */
+footer {
+    grid-template-columns: 1fr;
+    padding: 35pt 24pt;
+  }
+
+}
